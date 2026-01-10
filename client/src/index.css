@@ -1,0 +1,326 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: var(--txt);
+}
+
+html, body {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* THEME VARIABLES */
+.light-theme {
+    --background: url("https://tailwindcss.com/_next/static/media/hero@75.b2469a49.jpg");
+    --primary: #F8FAFC;          /* Light background */
+    --secondary: #0F172A;        /* Dark text for titles */
+    --txt: #000;                 /* Light mode text */
+    --heading: #2dd9fe;
+    --btn-color: #fff;
+    --btn-background: #5f99be;
+    --search-background: #000;
+    --c: #2dd9fe;
+}
+
+.dark-theme {
+    --background: url("https://tailwindcss.com/_next/static/media/hero-dark@90.dba36cdf.jpg");
+    --primary: rgb(30, 41, 59);  /* Card & container bg */
+    --secondary: #D5DDF0;        /* Light text */
+    --txt: #fff;                 /* Dark mode text */
+    --heading: #4666FF;
+    --btn-color: #000;
+    --btn-background: #5f99be;
+    --search-background: #18181b;
+}
+
+/* PAGE BACKGROUND */
+body {
+    background: var(--background);
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+nav {
+    height: 70px;
+    background: var(--primary) !important;   /* Fix navbar color */
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid grey;
+}
+
+/* HEADING */
+.heading {
+    color: var(--heading);
+}
+
+/* DROPDOWNS */
+nav ul {
+    min-width: 378px;
+}
+
+.dropdown-li {
+    position: relative;
+}
+
+/* Dropdown Menu */
+ul li ul {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    left: 0;
+    display: none;
+    background: var(--primary);
+    color: var(--txt);
+}
+
+ul li ul li a {
+    color: var(--txt) !important;
+}
+
+/* Open Dropdown */
+.show-dropdown {
+    visibility: visible;
+    opacity: 1;
+    display: block;
+    min-width: 250px;
+    padding-top: 20px;
+    box-shadow: 0px 3px 5px -1px var(--heading);
+}
+
+/* DROPDOWN ICON */
+.down-arrow-icon {
+    height: 16px;
+    width: 16px;
+    padding-top: 2px;
+    transition: 0.2s ease-in-out;
+}
+.down-arrow-icon > path {
+    color: var(--heading) !important;
+}
+.down-arrow-icon-active {
+    transform: rotate(-180deg);
+}
+
+.dropdown {
+    min-height: 10vh;
+    height: 50vh;
+    overflow: auto;
+    top: 30px;
+}
+
+ul li ul li {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+ul li ul li a:hover {
+    padding-left: 10px;
+    border-left: 2px solid #3ca0e7;
+    transition: all 0.3s ease;
+}
+
+.flags {
+    height: 30px;
+    width: 30px;
+}
+
+/* MOBILE NAV */
+.ham-burger {
+    display: none;
+    cursor: pointer;
+    z-index: 100;
+}
+
+.ham-open .line-1 {
+    transform: translateY(8px) rotate(45deg);
+}
+.ham-open .line-2 {
+    width: 0;
+}
+.ham-open .line-3 {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.lines {
+    width: 30px;
+    height: 3px;
+    background: var(--heading);
+    margin: 5px 0;
+    transition: 0.5s;
+}
+
+/* THEME TOGGLE SWITCH */
+.checkbox {
+    opacity: 0;
+    position: absolute;
+}
+
+.checkbox-label {
+    background-color: #111;
+    width: 50px;
+    height: 26px;
+    border-radius: 50px;
+    position: relative;
+    padding: 5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fa-moon { color: #f1c40f; }
+.fa-sun  { color: #f39c12; }
+
+.checkbox-label .ball {
+    background-color: #fff;
+    width: 22px;
+    height: 22px;
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    border-radius: 50%;
+    transition: transform 0.2s linear;
+}
+.checkbox:checked + .checkbox-label .ball {
+    transform: translateX(24px);
+}
+
+/* SEARCH BAR */
+.search-box {
+    background: var(--primary);
+    height: 50px;
+    border-radius: 4px 0 0 4px;
+}
+
+/* BUTTONS */
+.btn {
+    background-color: var(--heading);
+    color: var(--btn-color);
+    width: 130px;
+    height: 50px;
+    border-radius: 0 4px 4px 0;
+}
+
+.pagination-btn {
+    background-color: var(--heading);
+    color: var(--btn-color);
+    width: 130px;
+    height: 50px;
+    border-radius: 34px;
+}
+
+/* NEWS CARDS */
+.everything-card {
+    width: 400px;
+    height: 500px;
+    background: var(--primary);   /* Dark mode FIX */
+    color: var(--txt);            /* Dark mode FIX */
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.everything-card * {
+    color: var(--txt);  /* Ensure text switches in dark mode */
+}
+
+.everything-card:hover {
+    transform: translateY(-2px);
+    transition: 0.2s ease;
+    background: var(--primary);
+    box-shadow: 0 0 11px grey;
+}
+
+.everything-card-img {
+    width: 280px;
+    height: 150px;
+    border-radius: 10px;
+}
+
+/* TITLES */
+.title {
+    font-family: "Freeman", sans-serif;
+    font-weight: 400;
+    font-size: 22px;
+}
+
+/* FOOTER */
+footer {
+    color: var(--btn-color);
+    background: var(--heading);
+}
+
+/* LOADER */
+.loader-container {
+    height: 100vh;
+}
+.loader {
+    width: 50px;
+    aspect-ratio: 1;
+    display: grid;
+    background: radial-gradient(farthest-side, currentColor calc(100% - 6px), #0000 calc(100% - 5px));
+    color: var(--heading);
+    border-radius: 50%;
+    animation: spin 2s infinite linear;
+}
+@keyframes spin {
+    100% { transform: rotate(1turn); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .cards { place-items: center; }
+}
+
+@media (max-width: 689px) {
+    .btn {
+        width: 80px;
+        height: 40px;
+    }
+    .search-box {
+        height: 39px;
+        width: 70%;
+    }
+    .ham-burger {
+        display: block;
+    }
+    nav ul {
+        display: none;
+        flex-direction: column;
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: var(--primary);
+        padding: 25% 10%;
+        z-index: 1;
+        transition: 0.3s;
+    }
+    nav ul.active {
+        left: 0;
+        display: flex;
+    }
+    .everything-card {
+        width: 350px;
+    }
+}
+
+@media (max-width: 480px) {
+    .everything-card {
+        width: 90%;
+    }
+}
+
+/* IMAGE FIX */
+img {
+    max-width: 100%;
+    height: auto;
+}
